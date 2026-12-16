@@ -19,6 +19,10 @@ export default function Header() {
     if (savedTheme === 'dark') document.documentElement.classList.add('dark');
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  }, [lang]);
+
   const toggleLang = () => {
     const newLang = lang === 'en' ? 'zh' : 'en';
     setLang(newLang);

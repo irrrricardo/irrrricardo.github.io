@@ -36,12 +36,16 @@ export default function ResumePage() {
           </Link>
           <a
             href={profile.resumePdf}
-            target="_blank"
-            rel="noopener noreferrer"
+            download="Renxiang_Chu_CV_EN.pdf"
             className="button-primary"
           >
-            {lang === 'zh' ? '下载 PDF' : 'Download PDF'}
+            {lang === 'zh' ? '下载英文简历（PDF）' : 'Download CV (PDF)'}
           </a>
+        </div>
+
+        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+          <h1 className="text-2xl text-gray-950 dark:text-white">{lang === 'zh' ? '储任翔 · 英文简历' : 'Renxiang Chu · CV'}</h1>
+          <time dateTime="2026-12-16" className="text-sm text-gray-600 dark:text-gray-300">{lang === 'zh' ? '更新于 2026 年 12 月 16 日' : 'Updated December 16, 2026'}</time>
         </div>
 
         <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-soft dark:border-gray-800 dark:bg-gray-900">

@@ -42,12 +42,12 @@ export const translations = {
       noPosts: 'No posts yet.',
     },
     about: {
-      title: 'Background',
-      subtitle: 'Training and research context',
+      title: 'About me',
+      subtitle: 'Renxiang Chu',
     },
     projects: {
       title: 'Research',
-      subtitle: 'Projects and research notes',
+      subtitle: 'Projects and papers',
     },
     contact: {
       title: 'Like to connect!',
@@ -100,12 +100,12 @@ export const translations = {
       noPosts: '暂无文章。',
     },
     about: {
-      title: '背景',
-      subtitle: '训练经历与研究语境',
+      title: '关于我',
+      subtitle: '储任翔',
     },
     projects: {
       title: '研究',
-      subtitle: '项目与研究记录',
+      subtitle: '项目与论文',
     },
     contact: {
       title: 'Like to connect!',

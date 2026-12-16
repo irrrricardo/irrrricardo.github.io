@@ -39,4 +39,22 @@ export const tools = [
       },
     ],
   },
+  {
+    slug: 'odracir',
+    status: { en: 'Open source', zh: '开源项目' },
+    title: { en: 'Odracir', zh: 'Odracir' },
+    eyebrow: { en: 'Reading scientific papers', zh: '文献阅读' },
+    description: {
+      en: 'When I come back to a paper, I often want to find the experiment behind a particular claim. Odracir turns each PDF into a JSON file that links claims to results, methods, and passages in the paper.',
+      zh: '重读一篇论文时，我常常只想找回支撑某个结论的那组实验。Odracir 把每篇 PDF 整理成一份 JSON，将结论和对应的结果、方法、原文段落关联起来。',
+    },
+    note: {
+      en: 'Each paper is processed independently. The page and excerpt references make it easier to check the original before comparing results across papers.',
+      zh: '每篇论文单独处理。做跨论文比较之前，可以沿着页码和摘录回到原文，核对每条证据。',
+    },
+    tags: { en: ['PDF', 'Evidence extraction', 'JSON'], zh: ['PDF', '证据提取', 'JSON'] },
+    links: [
+      { label: { en: 'View on GitHub', zh: '在 GitHub 查看' }, href: 'https://github.com/irrrricardo/odracir' },
+    ],
+  },
 ];

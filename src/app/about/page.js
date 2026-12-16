@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { beyondWork, education, industryExperience, profile, researchApproach, researchDirections } from '@/lib/profile';
+import Link from 'next/link';
+import { beyondWork, education, industryExperience, profile, researchDirections, researchExperience, teachingAndService } from '@/lib/profile';
 import { translations } from '@/lib/translations';
 
 function useLanguage() {
@@ -57,8 +58,8 @@ export default function AboutPage() {
               <h2 className="mt-3 text-3xl font-semibold leading-tight text-gray-950 dark:text-white">{lang === 'zh' ? '基础医学与经济学' : 'Basic medicine and economics'}</h2>
               <p className="mt-4 text-base leading-7 text-gray-600 dark:text-gray-300">
                 {lang === 'zh'
-                  ? '基础医学是我的主修方向，经济学双学位则补充了我对人群差异、因果解释与决策问题的理解。'
-                  : 'Basic Medical Sciences is my primary degree; Economics adds a second perspective on population heterogeneity, causal interpretation, and decision-making.'}
+                  ? '我在北京大学医学部主修基础医学，预计 2027 年 7 月毕业。同时在国家发展研究院修读经济学双学位。'
+                  : 'I expect to graduate in July 2027 with a Bachelor of Medicine in Basic Medical Sciences. I’m also pursuing a second degree in Economics at the National School of Development.'}
               </p>
             </div>
             <div className="space-y-4">
@@ -79,32 +80,20 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-white py-20 dark:bg-gray-950">
-        <div className="section-shell">
-          <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr]">
-            <div>
-              <p className="eyebrow">{lang === 'zh' ? '行业经历' : 'Industry Experience'}</p>
-              <h2 className="mt-3 text-3xl font-semibold leading-tight text-gray-950 dark:text-white">{lang === 'zh' ? 'AI for Biology 科研与投资' : 'AI for Biology across research and investing'}</h2>
-              <p className="mt-4 text-base leading-7 text-gray-600 dark:text-gray-300">
-                {lang === 'zh'
-                  ? '我同时参与早期 AI4S 初创公司的模型研究，并在一级市场关注 AI for Biology。这两段经历让我从科研、产品与商业化路径等不同角度理解技术如何落地。'
-                  : 'I work with an early-stage AI4S startup while studying AI for biology in the private market. Together, these experiences offer complementary views of research, product development, and commercialization.'}
-              </p>
-            </div>
-            <div className="space-y-4">
-              {industryExperience.map((item) => (
-                <article key={item.place} className="panel-accent p-6">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <h3 className="text-lg font-semibold text-gray-950 dark:text-white">{text(item.role, lang)}</h3>
-                      <p className="mt-2 text-sm font-medium text-primary dark:text-blue-300">{item.place}</p>
-                    </div>
-                    <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">{item.period}</p>
-                  </div>
-                  <p className="mt-5 text-sm leading-6 text-gray-600 dark:text-gray-300">{text(item.summary, lang)}</p>
-                  <p className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-300">{text(item.detail, lang)}</p>
-                </article>
-              ))}
-            </div>
+        <div className="section-shell grid gap-8 lg:grid-cols-[0.75fr_1.25fr]">
+          <div>
+            <p className="eyebrow">{lang === 'zh' ? '科研经历' : 'Research experience'}</p>
+            <h2 className="section-title">{lang === 'zh' ? '北京大学与美国东北大学' : 'Peking University and Northeastern University'}</h2>
+            <Link className="text-link mt-5 dark:text-blue-300" href="/projects/">{lang === 'zh' ? '研究项目与论文' : 'Projects and papers'} →</Link>
+          </div>
+          <div className="space-y-6">
+            {researchExperience.map((item) => (
+              <article key={item.place.en} className="border-l border-gray-300 pl-5 dark:border-gray-700">
+                <p className="text-sm font-medium text-primary dark:text-blue-300">{text(item.period, lang)}</p>
+                <h3 className="mt-1 text-lg font-semibold text-gray-950 dark:text-white">{text(item.place, lang)}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">{text(item.summary, lang)}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -113,8 +102,34 @@ export default function AboutPage() {
         <div className="section-shell">
           <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr]">
             <div>
+              <p className="eyebrow">{lang === 'zh' ? '实习与见习' : 'Internships and clinical training'}</p>
+              <h2 className="section-title">{lang === 'zh' ? '投资、初创公司与临床见习' : 'Venture capital, a startup, and clinical rotations'}</h2>
+            </div>
+            <div className="space-y-4">
+              {industryExperience.map((item) => (
+                <article key={item.place.en} className="panel-accent p-6">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-950 dark:text-white">{text(item.role, lang)}</h3>
+                      <p className="mt-2 text-sm font-medium text-primary dark:text-blue-300">{text(item.place, lang)}</p>
+                    </div>
+                    <p className="shrink-0 text-sm font-semibold text-gray-500 dark:text-gray-400">{text(item.period, lang)}</p>
+                  </div>
+                  <p className="mt-5 text-sm leading-6 text-gray-600 dark:text-gray-300">{text(item.summary, lang)}</p>
+                  {item.detail && <p className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-300">{text(item.detail, lang)}</p>}
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 dark:bg-gray-950">
+        <div className="section-shell">
+          <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr]">
+            <div>
               <p className="eyebrow">{lang === 'zh' ? '长期研究兴趣' : 'Long-term Research Interests'}</p>
-              <h2 className="mt-3 text-3xl font-semibold leading-tight text-gray-950 dark:text-white">{lang === 'zh' ? '从分子设计到患者尺度建模' : 'From molecular design to patient-scale modeling'}</h2>
+              <h2 className="mt-3 text-3xl font-semibold leading-tight text-gray-950 dark:text-white">{lang === 'zh' ? '分子设计与科研智能体' : 'Molecular design and scientific agents'}</h2>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               {researchDirections.map((direction) => (
@@ -128,21 +143,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 dark:bg-gray-950">
-        <div className="section-shell">
-          <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr]">
-            <div>
-              <p className="eyebrow">{lang === 'zh' ? '研究方法' : 'Research Approach'}</p>
-              <h2 className="mt-3 text-3xl font-semibold leading-tight text-gray-950 dark:text-white">{lang === 'zh' ? '从多尺度生物学问题出发' : 'Starting from multiscale biological questions'}</h2>
-            </div>
-            <div className="space-y-5">
-              {researchApproach.map((item) => (
-                <article key={text(item.title, 'en')} className="border-l border-gray-300 pl-5 dark:border-gray-700">
-                  <h3 className="text-lg font-semibold text-gray-950 dark:text-white">{text(item.title, lang)}</h3>
-                  <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">{text(item.body, lang)}</p>
-                </article>
-              ))}
-            </div>
+      <section className="border-t border-gray-200 bg-white py-20 dark:border-gray-800 dark:bg-gray-950">
+        <div className="section-shell grid gap-8 lg:grid-cols-[0.75fr_1.25fr]">
+          <div>
+            <p className="eyebrow">{lang === 'zh' ? '荣誉与服务' : 'Honors and service'}</p>
+            <h2 className="section-title">{lang === 'zh' ? '教学、公益与社会实践' : 'Teaching, mentoring, and fieldwork'}</h2>
+          </div>
+          <div className="space-y-6">
+            {teachingAndService.map((item) => (
+              <article key={item.title.en} className="border-l border-gray-300 pl-5 dark:border-gray-700">
+                <h3 className="text-lg font-semibold text-gray-950 dark:text-white">
+                  {item.href ? <Link className="hover:underline" href={item.href}>{text(item.title, lang)} →</Link> : text(item.title, lang)}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">{text(item.body, lang)}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

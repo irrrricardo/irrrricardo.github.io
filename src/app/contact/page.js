@@ -44,15 +44,11 @@ export default function ContactPage() {
             <h1 className="text-4xl font-semibold leading-tight text-gray-950 dark:text-white sm:text-5xl">{t.title}</h1>
           </div>
           <div className="max-w-2xl space-y-4 text-base leading-7 text-gray-600 dark:text-gray-300">
+            <p>{text(profile.phdIntent, lang)}</p>
             <p>
               {lang === 'zh'
-                ? '如果你从事蛋白质、RNA 或分子生成，智能体辅助科学发现，或从细胞扰动到患者轨迹的生物系统建模，欢迎联系。我正在准备 2027 Fall 博士项目申请。'
-                : 'I welcome conversations about generative AI for proteins, RNA, and molecules; agent-assisted scientific discovery; and biological modeling from cellular perturbations to patient trajectories. I am preparing applications to PhD programs for Fall 2027.'}
-            </p>
-            <p>
-              {lang === 'zh'
-                ? '我目前在格原万维参与跨尺度人脑基础模型相关工作，同时在华盖资本医疗器械与科技团队实习，关注 AI for Biology 与前沿生物技术的行业研究和技术尽调；也欢迎交流相关的初创公司、投资研究与后续实习机会。'
-                : 'I currently intern at LattixOrigin, working on cross-scale human-brain foundation models, and with Huagai Capital’s Medical Devices & Technology team, focusing on industry research and technical diligence in AI for biology and frontier biotechnology. I also welcome conversations about related startups, investment research, and future internships.'}
+                ? '我在格原万维做跨尺度人脑模型，也在华盖资本医疗器械与科技组做行业研究和技术尽调。欢迎交流 AI for Biology、初创公司、一级市场投资和实习机会。'
+                : 'I work on human brain models at LattixOrigin and research AI for biology at Huagai Capital. I’m happy to talk about startups, venture investing, and internship opportunities in this area.'}
             </p>
             <p>
               {lang === 'zh'
@@ -91,7 +87,7 @@ export default function ContactPage() {
           <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr]">
             <div>
               <p className="eyebrow">{lang === 'zh' ? '适合交流的话题' : 'Good Topics'}</p>
-              <h2 className="mt-3 text-3xl font-semibold leading-tight text-gray-950 dark:text-white">{lang === 'zh' ? '目前关注的问题' : 'Topics I am currently working on'}</h2>
+              <h2 className="mt-3 text-3xl font-semibold leading-tight text-gray-950 dark:text-white">{lang === 'zh' ? '欢迎交流' : 'What I’d love to discuss'}</h2>
             </div>
             <div className="space-y-4">
               {collaborationTopics.map((topic) => (
@@ -107,7 +103,7 @@ export default function ContactPage() {
           <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr]">
             <div>
               <p className="eyebrow">{lang === 'zh' ? '研究方向' : 'Research Areas'}</p>
-              <h2 className="mt-3 text-3xl font-semibold leading-tight text-gray-950 dark:text-white">{lang === 'zh' ? '研究背景概览' : 'A brief overview of my work'}</h2>
+              <h2 className="mt-3 text-3xl font-semibold leading-tight text-gray-950 dark:text-white">{lang === 'zh' ? '长期研究兴趣' : 'Long-term research interests'}</h2>
             </div>
             <div className="space-y-4">
               {researchDirections.map((direction) => (
